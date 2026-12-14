@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="blackMarket.css">
+    <title>Black Market</title>
+</head>
+<body>
+    <h1>BLACK MARKET</h1>
+
+    <div class="container">
+        <div class="displayMoney">MONEY: $<span id="displayMoney">0</span></div>
+        <div class="displayChips"><span id="displayChips">0</span> CHIPS</div>
+        <div class="displayDebt" id="displayDebt"></div>
+    </div>
+
+    <p class="statusBanner" id="bmMessage">Underground deals. No refunds.</p>
+
+    <div class="list">
+        <div class="element">
+            <div class="itemIcon">🕶️</div>
+            <div class="itemTitle">X-RAY GLASSES</div>
+            <p class="infoText">See the dealer's hidden card for 1 hand</p>
+            <span class="ownedBadge">Owned: <strong id="count-xray">0</strong></span>
+            <button class="buy" onclick="buyItem('xray', 600)">BUY 600$</button>
+        </div>
+
+        <div class="element">
+            <div class="itemIcon">💸</div>
+            <div class="itemTitle">BRIBE THE DEALER</div>
+            <p class="infoText">Cancels your last card if you bust (&gt;21)</p>
+            <span class="ownedBadge">Owned: <strong id="count-bribe">0</strong></span>
+            <button class="buy" onclick="buyItem('bribe', 450)">BUY 450$</button>
+        </div>
+
+        <div class="element">
+            <div class="itemIcon">🪪</div>
+            <div class="itemTitle">VIP FAKE ID</div>
+            <p class="infoText">3x payout on wins for your next 5 hands</p>
+            <span class="ownedBadge">Hands left: <strong id="count-vip">0</strong></span>
+            <button class="buy" onclick="buyVipPass()">BUY 1000$</button>
+        </div>
+
+        <div class="element">
+            <div class="itemIcon">🃏</div>
+            <div class="itemTitle">ACE IN THE SLEEVE</div>
+            <p class="infoText">Draw a guaranteed Ace whenever you want</p>
+            <span class="ownedBadge">Owned: <strong id="count-ace">0</strong></span>
+            <button class="buy" onclick="buyItem('ace', 500)">BUY 500$</button>
+        </div>
+
+        <div class="element">
+            <div class="itemIcon">🦈</div>
+            <div class="itemTitle">LOAN SHARK CASH</div>
+            <p class="infoText">Get +1500$ now, repay 2500 chips over time</p>
+            <span class="ownedBadge">Current debt: <strong id="count-debt">0</strong> chips</span>
+            <button class="buy" onclick="takeSharkLoan()">TAKE +1500$</button>
+        </div>
+
+        <div class="element">
+            <div class="itemIcon">📦</div>
+            <div class="itemTitle">RIGGED MYSTERY BOX</div>
+            <p class="infoText">40% triple your chips, 60% lose half</p>
+            <span class="ownedBadge">High risk gamble</span>
+            <button class="buy" onclick="buyMysteryBox()">OPEN 250$</button>
+        </div>
+    </div>
+
+    <div class="blackMarket" onclick="window.location.href='./market.html'">
+        <span>BACK TO MARKET</span>
+    </div>
+
+    <script src="blackMarket.js"></script>
+</body>
+</html>
