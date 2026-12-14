@@ -48,13 +48,13 @@ function updateChipsVisuals() {
 
     const chip1n = resto;
 
-    drowBattery("pila-chip-100", chip100n, "../chips/100.png");
-    drowBattery("pila-chip-50", chip50n, "../chips/50.png");
-    drowBattery("pila-chip-25", chip25n, "../chips/25.png");
-    drowBattery("pila-chip-10", chip10n, "../chips/10.png");
-    drowBattery("pila-chip-5", chip5n, "../chips/5.png");
-    drowBattery("pila-chip-2", chip2n, "../chips/2.png");
-    drowBattery("pila-chip-1", chip1n, "../chips/1.png");
+    drowBattery("pila-chip-100", chip100n, "./chips/100.png");
+    drowBattery("pila-chip-50", chip50n, "./chips/50.png");
+    drowBattery("pila-chip-25", chip25n, "./chips/25.png");
+    drowBattery("pila-chip-10", chip10n, "./chips/10.png");
+    drowBattery("pila-chip-5", chip5n, "./chips/5.png");
+    drowBattery("pila-chip-2", chip2n, "./chips/2.png");
+    drowBattery("pila-chip-1", chip1n, "./chips/1.png");
 }
 
 function syncBankState() {
