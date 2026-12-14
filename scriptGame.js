@@ -46,7 +46,7 @@ const INITIAL_DECK = [
 ];
 
 let cards = [...INITIAL_DECK];
-const hiddenCardImage = `<img id="dealerHiddenImg" src="../carteHard/back.png" alt="Hidden Card">`;
+const hiddenCardImage = `<img id="dealerHiddenImg" src="./carteHard/back.png" alt="Hidden Card">`;
 
 function saveInventory() {
     localStorage.setItem("blackMarketInventory", JSON.stringify(inventory));
@@ -97,13 +97,13 @@ function updateChipsVisuals() {
     resto %= 2;
     const chip1n = resto;
 
-    drowBattery("pila-chip-100", chip100n, "../chips/100.png");
-    drowBattery("pila-chip-50", chip50n, "../chips/50.png");
-    drowBattery("pila-chip-25", chip25n, "../chips/25.png");
-    drowBattery("pila-chip-10", chip10n, "../chips/10.png");
-    drowBattery("pila-chip-5", chip5n, "../chips/5.png");
-    drowBattery("pila-chip-2", chip2n, "../chips/2.png");
-    drowBattery("pila-chip-1", chip1n, "../chips/1.png");
+    drowBattery("pila-chip-100", chip100n, "./chips/100.png");
+    drowBattery("pila-chip-50", chip50n, "./chips/50.png");
+    drowBattery("pila-chip-25", chip25n, "./chips/25.png");
+    drowBattery("pila-chip-10", chip10n, "./chips/10.png");
+    drowBattery("pila-chip-5", chip5n, "./chips/5.png");
+    drowBattery("pila-chip-2", chip2n, "./chips/2.png");
+    drowBattery("pila-chip-1", chip1n, "./chips/1.png");
 }
 
 function saveChips() {
@@ -290,12 +290,12 @@ function placeBet() {
         const cardValue = drawCard();
         playerHand += getCardPoints(cardValue, playerHand);
         playerHandValue.textContent = playerHand;
-        playerCardsContainer.innerHTML += `<img src="../carteHard/${cardValue}.png" alt="Card ${cardValue}">`;
+        playerCardsContainer.innerHTML += `<img src="./carteHard/${cardValue}.png" alt="Card ${cardValue}">`;
     }
 
     const dealerCardValue = drawCard();
     dealerHand += getCardPoints(dealerCardValue, dealerHand);
-    dealerCardsContainer.innerHTML += `<img src="../carteHard/${dealerCardValue}.png" alt="Card ${dealerCardValue}">`;
+    dealerCardsContainer.innerHTML += `<img src="./carteHard/${dealerCardValue}.png" alt="Card ${dealerCardValue}">`;
 
     dealerHiddenCard = drawCard();
 
@@ -321,7 +321,7 @@ function handlePlayerCardDrawn(cardValue, fromSleeve = false) {
     playerHandValue.textContent = playerHand;
 
     const img = document.createElement("img");
-    img.src = `../carteHard/${cardValue}.png`;
+    img.src = `./carteHard/${cardValue}.png`;
     img.alt = `Card ${cardValue}`;
     if (fromSleeve) img.classList.add("xrayCard");
     playerCardsContainer.appendChild(img);
@@ -370,7 +370,7 @@ async function stand() {
     if (dealerHiddenCard && !dealerHiddenRevealed) {
         const hiddenImgEl = document.getElementById("dealerHiddenImg");
         if (hiddenImgEl) {
-            hiddenImgEl.src = `../carteHard/${dealerHiddenCard}.png`;
+            hiddenImgEl.src = `./carteHard/${dealerHiddenCard}.png`;
         }
         dealerHand += getCardPoints(dealerHiddenCard, dealerHand);
         dealerHandValue.textContent = dealerHand;
@@ -381,7 +381,7 @@ async function stand() {
         const cardValue = drawCard();
         dealerHand += getCardPoints(cardValue, dealerHand);
         dealerHandValue.textContent = dealerHand;
-        dealerCardsContainer.innerHTML += `<img src="../carteHard/${cardValue}.png" alt="Card ${cardValue}">`;
+        dealerCardsContainer.innerHTML += `<img src="./carteHard/${cardValue}.png" alt="Card ${cardValue}">`;
         await delay(1000);
     }
 
