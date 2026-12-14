@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="styleGame.css">
+    <title>Blackjack</title>
+</head>
+<body>
+    <h1>Blackjack</h1>
+
+    <div class="bmHud" id="bmHud"></div>
+
+    <div>Dealer: <span id="dealer">0</span></div>
+    <div id="dealerCards"></div>
+
+    <div>Player: <span id="player">0</span></div>
+    <div id="playerCards"></div><br>
+
+    <p>Bet: <span id="betCount">0</span></p>
+    <p>Chips: <span id="chipCount">10000</span></p>
+
+    <div class="controls">
+        <label for="bet">Bet:</label>
+        <input type="number" id="bet" name="bet" min="1" max="1000000" value="1">
+
+        <button id="placeBetButton" onclick="placeBet()">Place Bet</button>
+        <button id="placeAllButton" onclick="placeAll()">Place All</button>
+        <button id="clearBetButton" onclick="clearBet()">Clear Bet</button>
+
+        <button id="hitButton" onclick="hit()" disabled>Hit</button>
+        <button id="standButton" onclick="stand()" disabled>Stand</button>
+        <button id="aceSleeveButton" class="bmButton" onclick="useAceInSleeve()" disabled>🃏 Use Ace (0)</button>
+    </div>
+
+    <p class="message">Message: <span class="message" id="message"></span></p>
+
+    <div id="chipsImage">
+        <div id="pila-chip-100" class="pila-chips" data-value="$100" onclick="addChipToBet(100)" title="Punta 100"></div>
+        <div id="pila-chip-50" class="pila-chips" data-value="$50" onclick="addChipToBet(50)" title="Punta 50"></div>
+        <div id="pila-chip-25" class="pila-chips" data-value="$25" onclick="addChipToBet(25)" title="Punta 25"></div>
+        <div id="pila-chip-10" class="pila-chips" data-value="$10" onclick="addChipToBet(10)" title="Punta 10"></div>
+        <div id="pila-chip-5" class="pila-chips" data-value="$5" onclick="addChipToBet(5)" title="Punta 5"></div>
+        <div id="pila-chip-2" class="pila-chips" data-value="$2" onclick="addChipToBet(2)" title="Punta 2"></div>
+        <div id="pila-chip-1" class="pila-chips" data-value="$1" onclick="addChipToBet(1)" title="Punta 1"></div>
+    </div>
+
+    <div class="bottomButtons">
+        <button onclick="window.location.href='./index.html'">☜ Go Back</button>
+        <button onclick="resetGame()">Reset Game</button>
+    </div>
+
+    <script src="scriptGame.js"></script>
+</body>
+</html>
